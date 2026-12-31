@@ -51,6 +51,7 @@ Bergantung pada T04 dan bukti proyek yang boleh dibagikan.
 
 ## T06 · Metadata dan kesiapan rilis — `feat/release-metadata`
 
+- [x] Pasang Google Tag Manager di BaseLayout melalui `feat/google-tag-manager` dan periksa hasil build.
 - [ ] Tambahkan title dan description tiap rute, Open Graph, halaman 404 dan navigasi kembali. Isi site dan canonical setelah URL produksi ditentukan. Buat sitemap tanpa draft.
 - [ ] Uji hasil `pnpm preview` untuk gambar, tautan, console, keyboard, zoom, dan navigasi browser. Catat kondisi Lighthouse mobile dengan target Performance ≥ 90 dan Accessibility ≥ 95.
 - [ ] Pastikan profil akurat, satu studi kasus terverifikasi, CV dan kontak aktif, serta tidak ada placeholder publik.

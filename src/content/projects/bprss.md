@@ -1,8 +1,8 @@
 ---
-title: Bank Sehat Sejahtera
-summary: Customers can estimate monthly payments, apply for credit and track their application online. Bank staff can update product pages through the CMS without a redeploy.
+title: Bank Sehat Sejahtera Company Profile
+summary: I built the bank’s public website so visitors can explore products, compare loan options and find the documents they need.
 role: Web Developer
-stack: [Next.js, Payload CMS, Laravel, PostgreSQL]
+stack: [Next.js, Tailwind CSS, Payload CMS, PostgreSQL]
 order: 1
 featured: true
 draft: false
@@ -12,10 +12,14 @@ cover:
   alt: Bank Sehat Sejahtera homepage featuring the TAMASRA savings product
 ---
 
-## Applying for credit
+## The public website
 
-Customers can compare loan products and estimate monthly payments before submitting an application. After confirming their email, they upload the required documents and follow the application status online.
+From March to September 2026, I developed the company profile, product catalogue, news pages and publications. I used Next.js and Tailwind CSS to build reusable layouts for the bank’s product pages.
 
-## My contribution
+Visitors can estimate monthly payments by adjusting the loan amount, term and interest rate. Each product page includes its own requirements checklist so visitors can prepare documents before applying.
 
-I built the public site, the content management system and the credit application workflow. The Laravel API handles submissions and status updates. Staff review documents in a separate dashboard and use Payload CMS to update product information.
+## Keeping content current
+
+I connected the site to Payload CMS so staff can update banners, product details and checklists without a new deployment. The screenshot above shows the public homepage in December 2026.
+
+I also built the online credit application and staff review dashboard.

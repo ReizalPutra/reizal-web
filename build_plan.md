@@ -52,10 +52,17 @@ Bergantung pada T04 dan bukti proyek yang boleh dibagikan.
 - [ ] Uji hasil `pnpm preview` untuk gambar, tautan, console, keyboard, zoom, dan navigasi browser. Catat kondisi Lighthouse mobile dengan target Performance ≥ 90 dan Accessibility ≥ 95.
 - [ ] Pastikan profil akurat, satu studi kasus terverifikasi, CV dan kontak aktif, serta tidak ada placeholder publik.
 
-## T07 · Publikasi — `chore/netlify-release`
+## T07a · Pipeline CI/CD — `chore/portfolio-ci-cd`
 
-- [ ] Setelah T02–T06 selesai dan publikasi disetujui, hubungkan GitHub ke Netlify dengan build `pnpm build` dan direktori `dist/`. Gunakan output statis tanpa adapter SSR.
-- [ ] Uji URL produksi dari ponsel. Perbarui README dengan URL, screenshot dan keputusan teknis.
+- [x] Periksa PR dan main dengan instalasi terkunci, Astro check, build, serta validasi HTML dan favicon.
+- [x] Pisahkan job deployment Cloudflare Pages dari build. Batasi ke main dan gunakan artefak hasil CI.
+- [x] Uji lokal dengan actionlint dan instalasi bersih. Dokumentasikan aktivasi di [README](README.md).
+
+## T07b · Publikasi — `chore/cloudflare-release`
+
+- [ ] Hubungkan repo ke GitHub dan verifikasi CI pada PR pertama.
+- [ ] Setelah T02–T06 selesai dan publikasi disetujui, konfigurasi Pages Direct Upload, environment production, dan variabel aktivasi sesuai README.
+- [ ] Jalankan workflow di main, periksa URL produksi dari ponsel, lalu perbarui README dengan URL, screenshot dan keputusan teknis.
 
 ## Opsional setelah rilis
 

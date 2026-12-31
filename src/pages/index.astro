@@ -4,7 +4,10 @@ import Hero from '../components/Hero.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import About from '../components/About.astro';
 import Experience from '../components/Experience.astro';
+import { getPublishedProjects } from '../data/projects';
 import { profile } from '../data/profile';
+const projects = await getPublishedProjects();
+const featured = projects.find(entry => entry.data.featured);
 ---
 <BaseLayout
   title={`${profile.fullName} | ${profile.role}`}
@@ -15,17 +18,22 @@ import { profile } from '../data/profile';
     <div class="wrap">
       <p class="eyebrow">01 / Project index</p>
       <h2 class="display">Selected<br /><span>works.</span></h2>
-      <ProjectCard
-        title="Bank Sehat Sejahtera"
-        description="Customers can estimate monthly payments, apply for credit and track their application online. Bank staff can update product pages through the CMS without a redeploy."
-        href="https://bprss.co.id/"
-      />
+      <div class="grid">
+        {featured && <ProjectCard entry={featured} wide={true} />}
+        {projects.filter(entry => entry !== featured).map(entry => (
+          <ProjectCard entry={entry} wide={false} />
+        ))}
+      </div>
     </div>
   </section>
   <About />
   <Experience />
 </BaseLayout>
 <style>
+  .grid { display: grid; gap: var(--rb-gutter) }
+  @media (min-width: 768px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  }
   h2 { margin: 22px 0 clamp(36px, 5vw, 64px) }
   span { color: var(--blue) }
 </style>

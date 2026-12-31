@@ -35,10 +35,10 @@ Tujuan rilis pertama adalah membantu recruiter backend di Jabodetabek dan Indone
 
 ## T04 · Koleksi proyek dan halaman detail — `feat/project-collection`
 
-- [ ] Definisikan koleksi Markdown di `src/content.config.ts` dengan glob untuk `src/content/projects/*.md`. Validasi title, summary, role, stack, order, featured, draft, dan URL opsional repo/demo. Default draft bernilai true.
-- [ ] Gunakan `getPublishedProjects()` di homepage dan `getStaticPaths()`. Saring draft dan urutkan menurut order lalu id. Tampilkan featured pertama selebar grid dan sisanya dua kolom di desktop atau satu di mobile.
-- [ ] Buat `src/pages/work/[id].astro` memakai entry.id, render(entry), dan CaseLayout. Navigasi kembali ke `/#work` harus berfungsi.
-- [ ] Uji entri sementara dalam status publik lalu draft. Pastikan kartu dan rute hilang dari build saat draft. Hapus entri uji.
+- [x] Definisikan koleksi Markdown di `src/content.config.ts` dengan glob untuk `src/content/projects/*.md`. Validasi title, summary, role, stack, order, featured, draft, dan URL opsional repo/demo. Default draft bernilai true.
+- [x] Gunakan `getPublishedProjects()` di homepage dan `getStaticPaths()`. Saring draft dan urutkan menurut order lalu id. Tampilkan featured pertama selebar grid dan sisanya dua kolom di desktop atau satu di mobile.
+- [x] Buat `src/pages/work/[id].astro` memakai entry.id, render(entry), dan CaseLayout. Navigasi kembali ke `/#work` harus berfungsi.
+- [x] Uji entri sementara dalam status publik lalu draft. Pastikan kartu dan rute hilang dari build saat draft. Hapus entri uji.
 
 ## T05 · Studi kasus Bank Sehat Sejahtera — `feat/bank-case-study`
 

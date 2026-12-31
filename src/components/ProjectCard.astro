@@ -1,28 +1,30 @@
 ---
 import { Image } from 'astro:assets';
-import homepage from '../assets/projects/bank.webp';
-interface Props { title: string; description: string; href: string }
-const { title, description, href } = Astro.props;
+import type { CollectionEntry } from 'astro:content';
+interface Props { entry: CollectionEntry<'projects'>; wide: boolean }
+const { entry, wide } = Astro.props;
+const { title, summary, role, stack, cover } = entry.data;
 ---
-<article>
-  <div><Image src={homepage} alt="Bank Sehat Sejahtera homepage featuring the TAMASRA savings product" /></div>
+<article class:list={{ wide, illustrated: cover }}>
+  {cover && <div><Image src={cover.src} alt={cover.alt} /></div>}
   <div class="copy">
-    <p class="eyebrow">01 / Credit application platform</p>
+    <p class="eyebrow">{role}</p>
     <h3 class="rb-h1">{title}</h3>
-    <p class="rb-body-l">{description}</p>
-    <p class="note rb-label">Next.js · Payload CMS · Laravel · PostgreSQL</p>
-    <a class="rb-label" href={href}>Visit bprss.co.id ↗</a>
+    <p class="rb-body-l">{summary}</p>
+    <p class="note rb-label">{stack.join(' · ')}</p>
+    <a class="rb-label" href={`/work/${entry.id}/`}>View project ↗</a>
   </div>
 </article>
 <style>
-  article { background: var(--paper); color: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) }
+  article { overflow-wrap: anywhere; background: var(--paper); color: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) }
   .copy { padding: clamp(20px, 3vw, 40px); display: flex; flex-direction: column; gap: 18px }
   .note, .eyebrow { color: var(--deep) }
   a { margin-top: auto; padding-top: 12px; align-self: start }
   img { width: 100%; height: auto }
-  article > div:first-child { background: var(--blue); display: grid; align-items: center; padding: 4% }
+  article > div:not(.copy) { background: var(--blue); display: grid; align-items: center; padding: 4% }
   @media (min-width: 768px) {
-    article { grid-template-columns: minmax(0, 43%) minmax(0, 57%) }
-    .copy { order: -1; gap: 26px }
+    .wide { grid-column: 1 / -1 }
+    .wide.illustrated { grid-template-columns: minmax(0, 43%) minmax(0, 57%) }
+    .wide .copy { order: -1; gap: 26px }
   }
 </style>

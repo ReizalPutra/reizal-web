@@ -1,14 +1,14 @@
 ---
-import Mark from '../assets/art/mark.svg';
+import Signature from '../assets/art/mrp-signature-ink.svg';
 import Menu from '../assets/art/menu.svg';
 import { profile } from '../data/profile';
 const links = ['Work', 'About', 'Experience', 'Contact'];
 ---
 <header class="wrap rb-label" id="top">
-  <a href="/" class="brand"><Mark width="44" aria-hidden="true" />{profile.brand}</a>
+  <a href="/" class="brand" aria-label={profile.brand + " home"}><Signature aria-hidden="true" /></a>
   <button popovertarget="navigation" aria-label="Navigation"><Menu aria-hidden="true" /></button>
   <nav id="navigation" popover="auto" aria-label="Main">
-    {links.map(label => <a href={`/#${label.toLowerCase()}`}>{label}</a>)}
+    {links.map(label => <a class="mrp-nav" href={`/#${label.toLowerCase()}`}>{label}</a>)}
   </nav>
 </header>
 <script>
@@ -27,9 +27,10 @@ const links = ['Work', 'About', 'Experience', 'Contact'];
   a { min-height: 44px }
   button { border: none; color: inherit; background: transparent; padding: 10px; cursor: pointer }
   nav { position: absolute; inset: 64px var(--rb-margin) auto; margin: 0; width: auto; border: 2px solid; background: var(--paper); color: var(--ink); padding: 12px 24px }
-  @media (max-width: 239px) {
-    .brand { gap: 4px }
-    .brand :global(svg) { width: 24px }
+  .brand { width: clamp(180px, 24vw, 240px); max-width: calc(100% - 56px) }
+  nav a { display: flex; min-height: 44px }
+  @media (prefers-reduced-motion: no-preference) {
+    nav:popover-open { animation: mrp-rise var(--mrp-fast) var(--mrp-enter) }
   }
   @media (min-width: 768px) {
     button { display: none }

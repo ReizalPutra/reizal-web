@@ -1,4 +1,5 @@
 ---
+import MrpIntro from './mrp/MrpIntro.astro';
 import Stack from '../assets/art/stack.svg';
 import { profile } from '../data/profile';
 ---
@@ -13,12 +14,12 @@ import { profile } from '../data/profile';
       <p class="rb-h3">{profile.role}</p>
       <p class="summary">I build web applications from the user interface and REST API to the database and deployment pipeline.</p>
       <div class="actions rb-label">
-        <a class="dark" href="/#work">Explore work ↗</a>
+        <a class="mrp-cta" href="/#work">Explore work <span class="mrp-arrow" aria-hidden="true">↗</span></a>
         <a href={profile.resume ?? '/#about'}>{profile.resume ? 'Resume' : 'About me'} ↗</a>
       </div>
     </div>
   </div>
-  <div class="line eyebrow"><span>RE:BUILD / Portfolio</span><a href="/#work">Scroll ↓</a></div>
+  <div class="line eyebrow"><div class="signature dark"><MrpIntro /></div><a href="/#work">Scroll ↓</a></div>
 </section>
 <style>
   .poster { display: grid; grid-template-columns: minmax(0, 1fr); padding: 26px 0 10px }
@@ -28,7 +29,12 @@ import { profile } from '../data/profile';
   .actions, .line { display: flex; align-items: center; gap: 6% }
   .actions { flex-wrap: wrap }
   .actions a { padding-block: 17px }
-  .actions .dark { padding-inline: clamp(16px, 7vw, 36px) }
+  .actions .mrp-cta { background: var(--ink); color: var(--paper); padding: 0 clamp(16px, 7vw, 36px) }
+  @media (hover: hover) and (pointer: fine) {
+    .actions .mrp-cta:hover { background: var(--paper); color: var(--ink) }
+  }
+  .signature { width: min(220px, 68%); padding: 12px 24px }
+  .line a { padding-block: 14px }
   .line { border-top: 2px solid; justify-content: space-between; padding-block: 8px; font-size: 11px }
   @media (min-width: 768px) {
     .poster { grid-template-columns: minmax(0, 1fr) 51%; padding: 16px 0 36px; align-items: end; gap: 26px var(--rb-gutter) }

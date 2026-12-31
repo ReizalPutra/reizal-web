@@ -1,0 +1,60 @@
+@import "./mrp-tokens.css";
+
+/* MRP / RE:BUILD. Opt in by class. No content waits for JS. */
+.mrp-logo {display:block; max-width:100%; height:auto; overflow:visible}
+:where(.mrp-cta,.mrp-nav,.mrp-card,.mrp-menu>summary,.mrp-logo-link):focus-visible {
+  outline:3px solid var(--mrp-deep); outline-offset:5px;
+}
+.mrp-dark :is(.mrp-cta,.mrp-nav,.mrp-card,.mrp-menu>summary,.mrp-logo-link):focus-visible {
+  outline-color: var(--mrp-blue);
+}
+.mrp-cta {
+  display:inline-flex; align-items:center; justify-content:center; gap:1em;
+  min-height:48px; padding:0 1.25em; border:2px solid transparent; border-radius:0;
+  font:inherit; font-weight:700; color:var(--mrp-ink); background:var(--mrp-blue);
+  cursor:pointer; text-decoration:none;
+  transition:background-color var(--mrp-fast) var(--mrp-standard),
+    transform var(--mrp-instant) var(--mrp-standard);
+}
+.mrp-cta:disabled {cursor:not-allowed; color:var(--mrp-deep);background:var(--mrp-paper);border-color:currentColor}
+.mrp-arrow {display:inline-block; transition:transform var(--mrp-fast) var(--mrp-standard)}
+.mrp-cta:not(:disabled):active {transform:translateY(2px)}
+.mrp-nav {color:inherit; text-decoration:none; position:relative; padding-block:.6em; display:inline-block}
+.mrp-nav::after {
+  content:""; position:absolute; inset:auto 0 .2em; height:3px;
+  background:currentColor; transform-origin:left; transform:scaleX(0) skewX(calc(-1 * var(--mrp-angle)));
+  transition:transform var(--mrp-fast) var(--mrp-standard);
+}
+.mrp-nav:is([aria-current="page"],:focus-visible)::after {transform:scaleX(1) skewX(calc(-1 * var(--mrp-angle)))}
+.mrp-card {
+  transition:transform var(--mrp-fast) var(--mrp-standard)}
+.mrp-card a:focus-visible .mrp-arrow,.mrp-cta:focus-visible .mrp-arrow { transform:translateX(6px) }
+.mrp-menu>summary {min-height:44px;line-height:44px;cursor:pointer}
+@media (hover:hover) and (pointer:fine) {
+  .mrp-nav:hover::after {transform:scaleX(1) skewX(calc(-1 * var(--mrp-angle)))}
+  .mrp-cta:enabled:hover, a.mrp-cta:hover {background-color:var(--mrp-paper);border-color:var(--mrp-ink)}
+  .mrp-card:hover {transform:translateY(-4px)}
+  .mrp-card:hover .mrp-arrow,.mrp-cta:not(:disabled):hover .mrp-arrow {transform:translateX(6px)}
+}
+@keyframes mrp-rise {from{opacity:0;transform:translateY(var(--mrp-step))} to{opacity:1;transform:none}}
+@keyframes mrp-slide {from{opacity:0;transform:translateX(-20px)} to{opacity:1;transform:none}}
+@keyframes mrp-letter {from{opacity:0;transform:translate(-32px,12px)}to{opacity:1;transform:none}}
+@keyframes mrp-accent {from{opacity:0;transform:translate(20px,-20px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference) {
+  :root:not([data-mrp-reduce]) .mrp-hero {animation:mrp-slide var(--mrp-slow) var(--mrp-enter) backwards}
+  :root:not([data-mrp-reduce]) .mrp-enter {animation:mrp-rise var(--mrp-normal) var(--mrp-enter) backwards}
+  :root:not([data-mrp-reduce]) :is(.mrp-enter,.mrp-hero) {animation-delay:calc(clamp(0,var(--i,0),3) * var(--mrp-stagger))}
+  :root:not([data-mrp-reduce]) .mrp-menu[open] > :not(summary) {animation:mrp-rise var(--mrp-fast) var(--mrp-enter) backwards}
+  :root:not([data-mrp-reduce]) .mrp-mark-motion [data-letter] {
+    animation:mrp-letter var(--mrp-slow) var(--mrp-enter) calc(var(--n,0) * var(--mrp-stagger)) backwards
+  }
+  :root:not([data-mrp-reduce]) .mrp-mark-motion [data-cut] {
+    animation:mrp-accent var(--mrp-fast) var(--mrp-enter) calc(var(--mrp-hero) - var(--mrp-fast)) backwards
+  }
+}
+@media (max-width:40rem) { :root {--mrp-step:8px} }
+@media (prefers-reduced-motion:reduce) {
+  .mrp-cta:active, .mrp-card:hover, .mrp-cta .mrp-arrow, .mrp-card .mrp-arrow {transform:none!important}
+  .mrp-nav::after {transition:none}
+}
+:root[data-mrp-reduce] :is(.mrp-cta,.mrp-card,.mrp-arrow) {transform:none!important}

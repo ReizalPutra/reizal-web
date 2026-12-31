@@ -18,7 +18,7 @@ const featured = projects.find(entry => entry.data.featured);
     <div class="wrap">
       <p class="eyebrow">01 / Project index</p>
       <h2 class="display">Selected<br /><span>works.</span></h2>
-      <div class="grid">
+      <div class="grid mrp-enter">
         {featured && <ProjectCard entry={featured} wide={true} />}
         {projects.filter(entry => entry !== featured).map(entry => (
           <ProjectCard entry={entry} wide={false} />

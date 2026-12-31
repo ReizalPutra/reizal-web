@@ -1,0 +1,18 @@
+/* Optional native MPA transition. Load after mrp.css on both pages. */
+@view-transition { navigation: auto; }
+@keyframes mrp-turn {
+  from {clip-path:polygon(-30% 0,0 0,-30% 100%,-30% 100%)}
+  to {clip-path:polygon(-30% 0,130% 0,100% 100%,-30% 100%)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  ::view-transition-old(root) {animation:none;mix-blend-mode:normal}
+  ::view-transition-new(root) {mix-blend-mode:normal;animation:mrp-turn var(--mrp-normal) var(--mrp-standard) both}
+}
+@media (prefers-reduced-motion:reduce) {
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) {animation:none!important}
+  ::view-transition-old(*) {opacity:0}
+}
+:root[data-mrp-reduce]::view-transition-group(*),
+:root[data-mrp-reduce]::view-transition-old(*),
+:root[data-mrp-reduce]::view-transition-new(*) {animation:none!important}
+:root[data-mrp-reduce]::view-transition-old(*) {opacity:0}

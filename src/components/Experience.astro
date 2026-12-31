@@ -1,0 +1,24 @@
+---
+import { profile } from '../data/profile';
+const entries = profile.experience.length ? profile.experience : [{
+  role: 'Backend development',
+  organization: 'Learning focus / Access control',
+  description: 'In an HR system, who can edit an employee record? I’m exploring how to check permissions in the API and test that unauthorized changes are blocked.',
+}];
+---
+<section id="experience" class="dark panel">
+  <div class="wrap">
+    <h2 class="eyebrow">03 / Experience</h2>
+    {entries.map(entry => (
+      <article>
+        <h3 class="rb-h1">{entry.role}</h3>
+        <p class="eyebrow">{entry.organization}</p>
+        <p class="rb-body-l">{entry.description}</p>
+      </article>
+    ))}
+  </div>
+</section>
+<style>
+  h3 { margin: 28px 0; padding-bottom: 36px; border-bottom: 1px solid var(--rb-color-muted) }
+  .rb-body-l { margin: 20px 0 32px; max-width: 65ch }
+</style>

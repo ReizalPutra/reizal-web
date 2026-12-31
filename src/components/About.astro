@@ -1,0 +1,36 @@
+---
+import Shards from '../assets/art/shards.svg';
+import { profile } from '../data/profile';
+---
+<section id="about" class="panel">
+  <div class="wrap">
+    <p class="eyebrow">02 / Profile</p>
+    <h2 class="display">About me.</h2>
+    <div class="columns">
+      <div>
+        <h3 class="rb-h2">{profile.firstName} {profile.lastName}</h3>
+        <p class="bio">I’m interested in how a web application works from the first API request to deployment. Right now, I’m focusing on backend services with C# and .NET.</p>
+        <Shards width="126" aria-hidden="true" />
+      </div>
+      <div>
+        {profile.interests.map(([area, tools]) => (
+          <div class="area"><h3 class="rb-h3">{area}</h3><p>{tools}</p></div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  section { background: var(--paper) }
+  .columns { display: grid; gap: 44px; margin-top: clamp(44px, 5vw, 70px) }
+  h2 { margin-top: 22px }
+  p { color: var(--deep) }
+  .bio { margin: 28px 0 44px; color: var(--ink); max-width: 38ch }
+  .area { padding-block: 12px 16px; border-top: 1px solid }
+  .area p { margin-top: 6px }
+  @media (min-width: 768px) {
+    .columns { grid-template-columns: 1fr 1fr; gap: 0 }
+    .bio { width: 85% }
+  }
+  @media (max-width: 767px) { section :global(svg) { display: none } }
+</style>

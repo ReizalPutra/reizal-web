@@ -1,0 +1,27 @@
+---
+import Dashboard from '../assets/art/hrms.svg';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<article>
+  <div><Dashboard aria-hidden="true" /></div>
+  <div class="copy">
+    <p class="eyebrow">01 / Dashboard concept</p>
+    <h3 class="rb-h1">{title}</h3>
+    <p class="rb-body-l">{description}</p>
+    <p class="note rb-label">Illustration with sample data</p>
+    <a class="rb-label" href="/#experience">Explore the backend focus ↗</a>
+  </div>
+</article>
+<style>
+  article { background: var(--paper); color: var(--ink); display: grid }
+  .copy { padding: clamp(20px, 3vw, 40px); display: flex; flex-direction: column; gap: 18px }
+  .note, .eyebrow { color: var(--deep) }
+  a { margin-top: auto; padding-top: 12px; align-self: start }
+  article :global(svg) { width: 100% }
+  article > div:first-child { background: var(--blue); display: grid; align-items: center }
+  @media (min-width: 768px) {
+    article { grid-template-columns: 43% 57% }
+    .copy { order: -1; gap: 26px }
+  }
+</style>

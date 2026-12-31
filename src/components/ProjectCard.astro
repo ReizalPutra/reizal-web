@@ -21,10 +21,10 @@ const { title, summary, role, stack, cover } = entry.data;
   .note, .eyebrow { color: var(--deep) }
   a { margin-top: auto; padding-top: 12px; align-self: start }
   img { width: 100%; height: auto }
-  article > div:not(.copy) { background: var(--blue); display: grid; align-items: center; padding: 4% }
+  article > div:not(.copy) { background: var(--blue); display: grid; align-items: center; aspect-ratio: 5 / 3; padding: 4% }
   @media (min-width: 768px) {
     .wide { grid-column: 1 / -1 }
-    .wide.illustrated { grid-template-columns: minmax(0, 43%) minmax(0, 57%) }
+    .wide.illustrated { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) }
     .wide .copy { order: -1; gap: 26px }
   }
 </style>

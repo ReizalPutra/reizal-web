@@ -25,7 +25,7 @@
   background:currentColor; transform-origin:left; transform:scaleX(0) skewX(calc(-1 * var(--mrp-angle)));
   transition:transform var(--mrp-fast) var(--mrp-standard);
 }
-.mrp-nav:is([aria-current="page"],:focus-visible)::after {transform:scaleX(1) skewX(calc(-1 * var(--mrp-angle)))}
+.mrp-nav:is([aria-current="page"],[aria-current="location"],:focus-visible)::after {transform:scaleX(1) skewX(calc(-1 * var(--mrp-angle)))}
 .mrp-card {
   transition:transform var(--mrp-fast) var(--mrp-standard)}
 .mrp-card a:focus-visible .mrp-arrow,.mrp-cta:focus-visible .mrp-arrow { transform:translateX(6px) }

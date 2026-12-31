@@ -1,18 +1,29 @@
 ---
-import Signature from '../assets/art/mrp-signature-ink.svg';
+import Mark from '../assets/art/mrp-wide-ink.svg';
 import Menu from '../assets/art/menu.svg';
 import { profile } from '../data/profile';
 const links = ['Work', 'About', 'Experience', 'Contact'];
 ---
 <header class="wrap rb-label" id="top">
-  <a href="/" class="brand" aria-label={profile.brand + " home"}><Signature aria-hidden="true" /></a>
-  <button popovertarget="navigation" aria-label="Navigation"><Menu aria-hidden="true" /></button>
+  <a href="/" class="brand" aria-label={profile.brand + " home"}><Mark width="106" aria-hidden="true" /></a>
+  <button popovertarget="navigation" aria-label="Menu"><Menu aria-hidden="true" /></button>
   <nav id="navigation" popover="auto" aria-label="Main">
     {links.map(label => <a class="mrp-nav" href={`/#${label.toLowerCase()}`}>{label}</a>)}
   </nav>
 </header>
 <script>
   const menu = document.querySelector<HTMLElement>('#navigation');
+  function updateCurrentLocation() {
+    menu?.querySelectorAll('a').forEach(link => {
+      if (location.pathname === '/' && link.hash === location.hash) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+  updateCurrentLocation();
+  window.addEventListener('hashchange', updateCurrentLocation);
   const desktop = window.matchMedia('(min-width: 768px)');
   desktop.addEventListener('change', () => {
     if (menu?.matches(':popover-open')) menu.hidePopover();
@@ -27,7 +38,7 @@ const links = ['Work', 'About', 'Experience', 'Contact'];
   a { min-height: 44px }
   button { border: none; color: inherit; background: transparent; padding: 10px; cursor: pointer }
   nav { position: absolute; inset: 64px var(--rb-margin) auto; margin: 0; width: auto; border: 2px solid; background: var(--paper); color: var(--ink); padding: 12px 24px }
-  .brand { width: clamp(180px, 24vw, 240px); max-width: calc(100% - 56px) }
+  .brand { width: 106px; max-width: calc(100% - 56px) }
   nav a { display: flex; min-height: 44px }
   @media (prefers-reduced-motion: no-preference) {
     nav:popover-open { animation: mrp-rise var(--mrp-fast) var(--mrp-enter) }

@@ -77,6 +77,8 @@ Bergantung pada T04 dan bukti proyek yang boleh dibagikan.
 - [x] Terapkan logo, favicon, ikon perangkat, intro 700 ms, interaksi dan transisi halaman dari paket MRP.
 - [x] Uji navigasi, reduced motion, serta tampilan desktop dan mobile.
 
+- [x] Simpan panduan di `DESIGN.md` dan sesuaikan logo, grid hero, CTA serta navigasi aktif.
+
 ## Opsional setelah rilis
 
 Pertimbangkan proyek kedua yang punya bukti. Tunda blog, CMS, login, database, filter, dan framework tambahan sampai ada kebutuhan nyata.

@@ -1,3 +1,7 @@
+## Design
+
+Read `DESIGN.md` before changing pages, components, assets, or animation. Follow the MRP kit for identity and interaction and the RE:BUILD tokens for layout and typography.
+
 ## Development
 
 When starting the dev server, use background mode:

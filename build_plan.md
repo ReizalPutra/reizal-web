@@ -19,9 +19,9 @@ Tujuan rilis pertama adalah membantu recruiter backend di Jabodetabek dan Indone
 
 ## T02 · Review UI dan aksesibilitas — `feat/responsive-navigation`
 
-- [ ] Tinjau hero dan CTA di 320, 390, 768, 1024, dan 1440 px. Pastikan teks terbaca tanpa tumpang tindih dan tanpa scroll horizontal pada zoom 200%.
-- [ ] Pertahankan margin 20/40/80 px dan gap 16/20/24 px untuk mobile, tablet, dan desktop. Gunakan biru, hitam, putih dan aksen merah dari token.
-- [ ] Uji skip link, Tab, Enter, Escape, fokus, navigasi tanpa JavaScript, dan reduced motion. Periksa menu saat berpindah ukuran layar.
+- [x] Tinjau hero dan CTA di 320, 390, 768, 1024, dan 1440 px. Pastikan teks terbaca tanpa tumpang tindih dan tanpa scroll horizontal pada simulasi zoom 200% dengan lebar viewport setengah ukuran awal.
+- [x] Pertahankan margin 20/40/80 px dan gap 16/20/24 px untuk mobile, tablet, dan desktop. Gunakan biru, hitam, putih dan aksen merah dari token.
+- [x] Uji skip link, Tab, Enter, Escape, fokus, navigasi tanpa JavaScript, dan reduced motion. Periksa menu saat berpindah ukuran layar.
 - [ ] Minta review visual dan uji pemahaman lima detik sebelum mengunci desain.
 
 ## T03 · Profil dan kontak — `feat/profile-contact`
@@ -62,6 +62,8 @@ Bergantung pada T04 dan bukti proyek yang boleh dibagikan.
 - [x] Periksa PR dan main dengan instalasi terkunci, Astro check, build, serta validasi HTML dan favicon.
 - [x] Pisahkan job deployment Cloudflare Pages dari build. Batasi ke main dan gunakan artefak hasil CI.
 - [x] Uji lokal dengan actionlint dan instalasi bersih. Dokumentasikan aktivasi di [README](README.md).
+
+- [x] Rapikan README dan jelaskan setup Cloudflare Pages serta GitHub Actions di `docs/cloudflare-setup`.
 
 ## T07b · Publikasi — `chore/cloudflare-release`
 

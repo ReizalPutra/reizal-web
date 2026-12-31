@@ -15,7 +15,7 @@ const { title, description, href } = Astro.props;
   </div>
 </article>
 <style>
-  article { background: var(--paper); color: var(--ink); display: grid }
+  article { background: var(--paper); color: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) }
   .copy { padding: clamp(20px, 3vw, 40px); display: flex; flex-direction: column; gap: 18px }
   .note, .eyebrow { color: var(--deep) }
   a { margin-top: auto; padding-top: 12px; align-self: start }

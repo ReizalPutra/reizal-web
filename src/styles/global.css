@@ -26,3 +26,8 @@ svg { display: block; height: auto; max-width: 100% }
   text-transform: uppercase;
   letter-spacing: -.05em;
 }
+
+@media (max-width: 319px) {
+  body { overflow-wrap: anywhere }
+  .wrap { --rb-margin: 10px }
+}

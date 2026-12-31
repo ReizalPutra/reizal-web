@@ -1,46 +1,33 @@
-# Astro Starter Kit: Basics
+# Portofolio Reizal Putra
+
+Homepage statis untuk portofolio software engineer dengan fokus backend. Dibangun dengan Astro 7, TypeScript strict, CSS lokal, dan font dari Fontsource.
+
+## Pengembangan lokal
+
+Gunakan Node.js 24 dan pnpm 11.
 
 ```sh
-pnpm create astro@latest -- --template basics
+pnpm install --frozen-lockfile
+pnpm exec astro dev --background
+pnpm exec astro dev status
+pnpm exec astro dev logs
+pnpm exec astro dev stop
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Verifikasi produksi
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```sh
+pnpm check
+pnpm build
+pnpm preview
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+Astro menghasilkan situs statis di `dist/`. Data profil berada di `src/data/profile.ts`. Komponen di `src/components/` memakai token bersama dari `src/styles/tokens.css` dan ilustrasi dari `src/assets/art/`.
 
-## 🧞 Commands
+## Status
 
-All commands are run from the root of the project, from a terminal:
+[Desktop 1440 px](review/home-1440.png) · [Mobile 390 px](review/home-390.png)
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+HRMS masih berupa ilustrasi konsep. CV, kontak, dan riwayat kerja perlu diverifikasi sebelum rilis.
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Ikuti [daftar tugas dan alur PR atau merge lokal](build_plan.md) untuk setiap fitur.

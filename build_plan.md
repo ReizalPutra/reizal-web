@@ -1,0 +1,64 @@
+# RE:BUILD — Daftar tugas portofolio
+
+Tujuan rilis pertama adalah membantu recruiter backend di Jabodetabek dan Indonesia memahami nama, peran target, proyek, dan cara menghubungi pemilik portofolio dalam lima detik. Gunakan bahasa Inggris untuk konten situs. Sebut .NET sebagai fokus belajar sampai ada proyek yang bisa diperiksa.
+
+## Alur setiap fitur
+
+1. Pilih satu tugas dan buat branch dari `main` terbaru. Gunakan nama branch di bawah. Perbaikan terpisah memakai `fix/<topik>`.
+2. Kerjakan hanya ruang lingkup tugas. Periksa perubahan dengan `git diff`, jalankan `pnpm check`, `pnpm build`, dan uji kriteria tugas. Simpan screenshot desktop dan mobile jika UI berubah.
+3. Tandai kriteria yang sudah terbukti, lalu commit perubahan terkait di branch tersebut. Gunakan pesan seperti `feat: add project collection`.
+4. Jika remote tersedia dan publikasi diizinkan, buat satu PR ke `main` mengikuti [template](.github/pull_request_template.md). Tunggu pemeriksaan dan review yang diwajibkan sebelum merge.
+5. Untuk repo lokal tanpa remote, setelah pengujian lulus dan review yang diminta selesai, jalankan `git switch main` lalu `git merge --no-ff <branch>`. Periksa `git status`. Jangan commit langsung ke `main`.
+
+## T01 · Fondasi — `chore/portfolio-foundation`
+
+- [x] Pertahankan Astro statis, TypeScript strict, pnpm lockfile, perintah check dan build.
+- [x] Susun homepage dengan BaseLayout, navigasi, hero, kartu HRMS, profil, pengalaman, dan footer. Simpan data pribadi di `src/data/profile.ts`.
+- [x] Gunakan token CSS, komponen Astro, SVG individual, dan font lokal. Bersihkan starter Astro, desain mentah, dan aset tak terpakai.
+- [x] Dokumentasikan alur per fitur dan simpan [preview desktop](review/home-1440.png) serta [mobile](review/home-390.png).
+
+## T02 · Review UI dan aksesibilitas — `feat/responsive-navigation`
+
+- [ ] Tinjau hero dan CTA di 320, 390, 768, 1024, dan 1440 px. Pastikan teks terbaca tanpa tumpang tindih dan tanpa scroll horizontal pada zoom 200%.
+- [ ] Pertahankan margin 20/40/80 px dan gap 16/20/24 px untuk mobile, tablet, dan desktop. Gunakan biru, hitam, putih dan aksen merah dari token.
+- [ ] Uji skip link, Tab, Enter, Escape, fokus, navigasi tanpa JavaScript, dan reduced motion. Periksa menu saat berpindah ukuran layar.
+- [ ] Minta review visual dan uji pemahaman lima detik sebelum mengunci desain.
+
+## T03 · Profil dan kontak — `feat/profile-contact`
+
+- [ ] Konfirmasi nama sesuai CV, lokasi umum, peran, ketersediaan, kemampuan, serta tanggal dan tanggung jawab kerja.
+- [ ] Tambahkan CV yang disetujui ke `public/cv.pdf`. Aktifkan Resume, email, GitHub, dan LinkedIn setelah masing-masing diverifikasi.
+- [ ] Uji semua tautan. Hindari tautan kosong, sertifikasi belum selesai, dan metrik tanpa bukti.
+
+## T04 · Koleksi proyek dan halaman detail — `feat/project-collection`
+
+- [ ] Definisikan koleksi Markdown di `src/content.config.ts` dengan glob untuk `src/content/projects/*.md`. Validasi title, summary, role, stack, order, featured, draft, dan URL opsional repo/demo. Default draft bernilai true.
+- [ ] Gunakan `getPublishedProjects()` di homepage dan `getStaticPaths()`. Saring draft dan urutkan menurut order lalu id. Tampilkan featured pertama selebar grid dan sisanya dua kolom di desktop atau satu di mobile.
+- [ ] Buat `src/pages/work/[id].astro` memakai entry.id, render(entry), dan CaseLayout. Navigasi kembali ke `/#work` harus berfungsi.
+- [ ] Uji entri sementara dalam status publik lalu draft. Pastikan kartu dan rute hilang dari build saat draft. Hapus entri uji.
+
+## T05 · Studi kasus HRMS — `feat/hrms-case-study`
+
+Bergantung pada T04 dan bukti proyek yang boleh dibagikan.
+
+- [ ] Jelaskan kontribusi, aturan akses, keputusan backend, alternatif, diagram request, pengujian, CI, kompromi, dan pelajaran. Batasi lebar artikel sekitar 65ch.
+- [ ] Verifikasi penyebab 403 dan alat tes sebelum menyebutkannya. Sertakan minimal satu bukti yang sudah disensor. Beri label ilustrasi konseptual.
+- [ ] Gunakan data sintetis. Pastikan tidak ada data nasabah, URL internal, IP, log mentah, atau rahasia. Publikasikan hanya setelah verifikasi.
+- [ ] Uji akses langsung ke `/work/hrms/`, navigasi kembali, serta repo atau demo jika tersedia.
+
+## T06 · Metadata dan kesiapan rilis — `feat/release-metadata`
+
+- [ ] Tambahkan title dan description tiap rute, Open Graph, halaman 404 dan navigasi kembali. Isi site dan canonical setelah URL produksi ditentukan. Buat sitemap tanpa draft.
+- [ ] Uji hasil `pnpm preview` untuk gambar, tautan, console, keyboard, zoom, dan navigasi browser. Catat kondisi Lighthouse mobile dengan target Performance ≥ 90 dan Accessibility ≥ 95.
+- [ ] Pastikan profil akurat, satu studi kasus terverifikasi, CV dan kontak aktif, serta tidak ada placeholder publik.
+
+## T07 · Publikasi — `chore/netlify-release`
+
+- [ ] Setelah T02–T06 selesai dan publikasi disetujui, hubungkan GitHub ke Netlify dengan build `pnpm build` dan direktori `dist/`. Gunakan output statis tanpa adapter SSR.
+- [ ] Uji URL produksi dari ponsel. Perbarui README dengan URL, screenshot dan keputusan teknis.
+
+## Opsional setelah rilis
+
+Pertimbangkan transisi native dengan dukungan reduced motion dan proyek kedua yang punya bukti. Tunda blog, CMS, login, database, filter, dan framework tambahan sampai ada kebutuhan nyata.
+
+Panduan Astro tersedia di [AGENTS.md](AGENTS.md) dan [dokumentasi resmi](https://docs.astro.build/).

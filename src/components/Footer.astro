@@ -1,0 +1,17 @@
+---
+import { profile } from '../data/profile';
+---
+<footer class="wrap" id="contact">
+  <p class="eyebrow">04 / Contact</p>
+  <h2 class="display">Let’s build.</h2>
+  <div class="rb-label">
+    {profile.contacts.map(({ href, label }) => <a href={href}>{label} ↗</a>)}
+    <a href="#top">Back to top ↑</a>
+  </div>
+  <p class="eyebrow">{profile.brand} / {profile.location}</p>
+</footer>
+<style>
+  footer { padding-block: 48px 28px }
+  h2 { margin-top: 28px; padding-bottom: 54px; border-bottom: 2px solid }
+  div { display: flex; flex-wrap: wrap; gap: 6%; padding: 24px 0 32px }
+</style>

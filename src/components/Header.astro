@@ -1,0 +1,30 @@
+---
+import Mark from '../assets/art/mark.svg';
+import Menu from '../assets/art/menu.svg';
+import { profile } from '../data/profile';
+const links = ['Work', 'About', 'Experience', 'Contact'];
+---
+<header class="wrap rb-label" id="top">
+  <a href="/" class="brand"><Mark width="44" aria-hidden="true" />{profile.brand}</a>
+  <button popovertarget="navigation" aria-label="Open navigation"><Menu aria-hidden="true" /></button>
+  <nav id="navigation" popover="auto" aria-label="Main">
+    {links.map(label => <a href={`/#${label.toLowerCase()}`}>{label}</a>)}
+  </nav>
+</header>
+<script>
+  const menu = document.querySelector<HTMLElement>('#navigation');
+  menu?.addEventListener('click', () => {
+    if (menu.matches(':popover-open')) menu.hidePopover();
+  });
+</script>
+<style>
+  header, a { display: flex; align-items: center; gap: 12px }
+  header { justify-content: space-between; height: clamp(66px, 7vw, 90px); border-bottom: 2px solid }
+  a { min-height: 44px }
+  button { border: none; background: transparent; padding: 10px; cursor: pointer }
+  nav { position: absolute; inset: 64px var(--rb-margin) auto; margin: 0; width: auto; border: 2px solid; background: var(--paper); padding: 12px 24px }
+  @media (min-width: 768px) {
+    button { display: none }
+    nav[popover] { display: flex; position: static; gap: 6vw; background: transparent; padding: 0; border: none; overflow: visible }
+  }
+</style>

@@ -44,10 +44,10 @@ Tujuan rilis pertama adalah membantu recruiter backend di Jabodetabek dan Indone
 
 Bergantung pada T04 dan bukti proyek yang boleh dibagikan.
 
-- [ ] Jelaskan kontribusi, aturan akses, keputusan backend, alternatif, diagram request, pengujian, CI, kompromi, dan pelajaran. Batasi lebar artikel sekitar 65ch.
-- [ ] Verifikasi alur pengajuan kredit dan alat tes sebelum menyebutkannya. Sertakan minimal satu bukti yang sudah disensor. Beri label ilustrasi konseptual.
-- [ ] Gunakan data sintetis. Pastikan tidak ada data nasabah, URL internal, IP, log mentah, atau rahasia. Publikasikan hanya setelah verifikasi.
-- [ ] Uji akses langsung ke `/work/bprss/`, navigasi kembali, serta repo atau demo jika tersedia.
+- [x] Fokuskan studi kasus pada company profile, katalog produk, simulasi kredit dan pembaruan konten. Sebut modul lain secara singkat.
+- [x] Gunakan hanya screenshot halaman publik dari portofolio. Pastikan tidak ada data nasabah atau informasi internal.
+- [ ] Konfirmasi konten sebelum publikasi.
+- [x] Uji akses langsung ke `/work/bprss/`, navigasi kembali, serta repo atau demo jika tersedia.
 
 ## T06 · Metadata dan kesiapan rilis — `feat/release-metadata`
 

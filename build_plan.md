@@ -26,6 +26,9 @@ Tujuan rilis pertama adalah membantu recruiter backend di Jabodetabek dan Indone
 
 ## T03 · Profil dan kontak — `feat/profile-contact`
 
+- [x] Perbarui profil, keahlian, pendidikan, pengalaman, kontak dan kartu proyek bank berdasarkan kedua PDF.
+- [ ] Konfirmasi izin publikasi CV yang memuat nomor telepon dan cek alamat LinkedIn.
+
 - [ ] Konfirmasi nama sesuai CV, lokasi umum, peran, ketersediaan, kemampuan, serta tanggal dan tanggung jawab kerja.
 - [ ] Tambahkan CV yang disetujui ke `public/cv.pdf`. Aktifkan Resume, email, GitHub, dan LinkedIn setelah masing-masing diverifikasi.
 - [ ] Uji semua tautan. Hindari tautan kosong, sertifikasi belum selesai, dan metrik tanpa bukti.
@@ -37,14 +40,14 @@ Tujuan rilis pertama adalah membantu recruiter backend di Jabodetabek dan Indone
 - [ ] Buat `src/pages/work/[id].astro` memakai entry.id, render(entry), dan CaseLayout. Navigasi kembali ke `/#work` harus berfungsi.
 - [ ] Uji entri sementara dalam status publik lalu draft. Pastikan kartu dan rute hilang dari build saat draft. Hapus entri uji.
 
-## T05 · Studi kasus HRMS — `feat/hrms-case-study`
+## T05 · Studi kasus Bank Sehat Sejahtera — `feat/bank-case-study`
 
 Bergantung pada T04 dan bukti proyek yang boleh dibagikan.
 
 - [ ] Jelaskan kontribusi, aturan akses, keputusan backend, alternatif, diagram request, pengujian, CI, kompromi, dan pelajaran. Batasi lebar artikel sekitar 65ch.
-- [ ] Verifikasi penyebab 403 dan alat tes sebelum menyebutkannya. Sertakan minimal satu bukti yang sudah disensor. Beri label ilustrasi konseptual.
+- [ ] Verifikasi alur pengajuan kredit dan alat tes sebelum menyebutkannya. Sertakan minimal satu bukti yang sudah disensor. Beri label ilustrasi konseptual.
 - [ ] Gunakan data sintetis. Pastikan tidak ada data nasabah, URL internal, IP, log mentah, atau rahasia. Publikasikan hanya setelah verifikasi.
-- [ ] Uji akses langsung ke `/work/hrms/`, navigasi kembali, serta repo atau demo jika tersedia.
+- [ ] Uji akses langsung ke `/work/bprss/`, navigasi kembali, serta repo atau demo jika tersedia.
 
 ## T06 · Metadata dan kesiapan rilis — `feat/release-metadata`
 

@@ -1,16 +1,17 @@
 ---
-import Dashboard from '../assets/art/hrms.svg';
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+import { Image } from 'astro:assets';
+import homepage from '../assets/projects/bank.webp';
+interface Props { title: string; description: string; href: string }
+const { title, description, href } = Astro.props;
 ---
 <article>
-  <div><Dashboard aria-hidden="true" /></div>
+  <div><Image src={homepage} alt="Bank Sehat Sejahtera homepage featuring the TAMASRA savings product" /></div>
   <div class="copy">
-    <p class="eyebrow">01 / Dashboard concept</p>
+    <p class="eyebrow">01 / Credit application platform</p>
     <h3 class="rb-h1">{title}</h3>
     <p class="rb-body-l">{description}</p>
-    <p class="note rb-label">Illustration with sample data</p>
-    <a class="rb-label" href="/#experience">Explore the backend focus ↗</a>
+    <p class="note rb-label">Next.js · Payload CMS · Laravel · PostgreSQL</p>
+    <a class="rb-label" href={href}>Visit bprss.co.id ↗</a>
   </div>
 </article>
 <style>
@@ -18,10 +19,10 @@ const { title, description } = Astro.props;
   .copy { padding: clamp(20px, 3vw, 40px); display: flex; flex-direction: column; gap: 18px }
   .note, .eyebrow { color: var(--deep) }
   a { margin-top: auto; padding-top: 12px; align-self: start }
-  article :global(svg) { width: 100% }
-  article > div:first-child { background: var(--blue); display: grid; align-items: center }
+  img { width: 100%; height: auto }
+  article > div:first-child { background: var(--blue); display: grid; align-items: center; padding: 4% }
   @media (min-width: 768px) {
-    article { grid-template-columns: 43% 57% }
+    article { grid-template-columns: minmax(0, 43%) minmax(0, 57%) }
     .copy { order: -1; gap: 26px }
   }
 </style>

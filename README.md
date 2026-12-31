@@ -28,7 +28,7 @@ Astro menghasilkan situs statis di `dist/`. Data profil berada di `src/data/prof
 
 [Desktop 1440 px](review/home-1440.png) · [Mobile 390 px](review/home-390.png)
 
-HRMS masih berupa ilustrasi konsep. CV, kontak, dan riwayat kerja perlu diverifikasi sebelum rilis.
+Profil, pengalaman dan proyek Bank Sehat Sejahtera bersumber dari CV dan portofolio proyek. Konfirmasi izin publikasi CV dan cek kontak sebelum rilis.
 
 Ikuti [daftar tugas dan alur PR atau merge lokal](build_plan.md) untuk setiap fitur.
 

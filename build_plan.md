@@ -54,6 +54,8 @@ Bergantung pada T04 dan bukti proyek yang boleh dibagikan.
 
 ## T07a · Pipeline CI/CD — `chore/portfolio-ci-cd`
 
+- [x] Seragamkan nama workflow `CI/CD`, job `Build` dan `Deploy`, serta artefak `dist` di branch `chore/ci-naming`.
+
 - [x] Periksa PR dan main dengan instalasi terkunci, Astro check, build, serta validasi HTML dan favicon.
 - [x] Pisahkan job deployment Cloudflare Pages dari build. Batasi ke main dan gunakan artefak hasil CI.
 - [x] Uji lokal dengan actionlint dan instalasi bersih. Dokumentasikan aktivasi di [README](README.md).

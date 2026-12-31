@@ -52,8 +52,11 @@ Bergantung pada T04 dan bukti proyek yang boleh dibagikan.
 ## T06 · Metadata dan kesiapan rilis — `feat/release-metadata`
 
 - [x] Pasang Google Tag Manager di BaseLayout melalui `feat/google-tag-manager` dan periksa hasil build.
-- [ ] Tambahkan title dan description tiap rute, Open Graph, halaman 404 dan navigasi kembali. Isi site dan canonical setelah URL produksi ditentukan. Buat sitemap tanpa draft.
-- [ ] Uji hasil `pnpm preview` untuk gambar, tautan, console, keyboard, zoom, dan navigasi browser. Catat kondisi Lighthouse mobile dengan target Performance ≥ 90 dan Accessibility ≥ 95.
+- [x] Tambahkan title dan description tiap rute, Open Graph, halaman 404 dan navigasi kembali. Isi site dan canonical setelah URL produksi ditentukan. Buat sitemap tanpa draft.
+- [x] Uji hasil `pnpm preview` untuk gambar, tautan, console, keyboard, zoom, dan navigasi browser. Catat kondisi Lighthouse mobile dengan target Performance ≥ 90 dan Accessibility ≥ 95.
+  - Chromium lokal, lebar 195–1440 px, navigasi keyboard dan riwayat browser. Simulasi zoom 200% memakai setengah lebar viewport.
+  - Lighthouse mobile lokal, GTM diblokir. Homepage 99/100 untuk performa dan 100/100 untuk aksesibilitas. Halaman proyek 100/100 untuk keduanya.
+- [ ] Verifikasi tautan eksternal dan pengukuran produksi dengan GTM aktif.
 - [ ] Pastikan profil akurat, satu studi kasus terverifikasi, CV dan kontak aktif, serta tidak ada placeholder publik.
 
 ## T07a · Pipeline CI/CD — `chore/portfolio-ci-cd`

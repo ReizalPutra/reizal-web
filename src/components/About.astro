@@ -22,14 +22,14 @@ import { profile } from '../data/profile';
 </section>
 <style>
   section { background: var(--paper) }
-  .columns { display: grid; gap: 44px; margin-top: clamp(44px, 5vw, 70px) }
+  .columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 44px; margin-top: clamp(44px, 5vw, 70px) }
   h2 { margin-top: 22px }
   p { color: var(--deep) }
   .bio { margin: 28px 0 44px; color: var(--ink); max-width: 38ch }
   .area { padding-block: 12px 16px; border-top: 1px solid }
   .area p { margin-top: 6px }
   @media (min-width: 768px) {
-    .columns { grid-template-columns: 1fr 1fr; gap: 0 }
+    .columns { grid-template-columns: 1fr 1fr; gap: var(--rb-gutter) }
     .bio { width: 85% }
   }
   @media (max-width: 767px) { section :global(svg) { display: none } }

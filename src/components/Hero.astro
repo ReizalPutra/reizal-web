@@ -21,16 +21,17 @@ import { profile } from '../data/profile';
   <div class="line eyebrow"><span>RE:BUILD / Portfolio</span><a href="/#work">Scroll ↓</a></div>
 </section>
 <style>
-  .poster { display: grid; padding: 26px 0 10px }
+  .poster { display: grid; grid-template-columns: minmax(0, 1fr); padding: 26px 0 10px }
   h1 { font-size: min(13.7vw, 116px); margin-top: .36em }
   .art { width: min(65%, 290px); justify-self: end; margin: 8px 0 16px }
   .summary { margin: 6px 0 14px; max-width: 42ch; line-height: 1.4 }
   .actions, .line { display: flex; align-items: center; gap: 6% }
+  .actions { flex-wrap: wrap }
   .actions a { padding-block: 17px }
   .actions .dark { padding-inline: clamp(16px, 7vw, 36px) }
   .line { border-top: 2px solid; justify-content: space-between; padding-block: 8px; font-size: 11px }
   @media (min-width: 768px) {
-    .poster { grid-template-columns: 49% 51%; padding: 16px 0 36px; align-items: end; row-gap: 26px }
+    .poster { grid-template-columns: minmax(0, 1fr) 51%; padding: 16px 0 36px; align-items: end; gap: 26px var(--rb-gutter) }
     .art { grid-area: 1 / 2 / 3; align-self: center; width: 100%; margin: 0 }
     h1 { font-size: min(8.1vw, 116px) }
     .intro { align-self: start }

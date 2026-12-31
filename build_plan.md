@@ -19,9 +19,9 @@ Tujuan rilis pertama adalah membantu recruiter backend di Jabodetabek dan Indone
 
 ## T02 · Review UI dan aksesibilitas — `feat/responsive-navigation`
 
-- [ ] Tinjau hero dan CTA di 320, 390, 768, 1024, dan 1440 px. Pastikan teks terbaca tanpa tumpang tindih dan tanpa scroll horizontal pada zoom 200%.
-- [ ] Pertahankan margin 20/40/80 px dan gap 16/20/24 px untuk mobile, tablet, dan desktop. Gunakan biru, hitam, putih dan aksen merah dari token.
-- [ ] Uji skip link, Tab, Enter, Escape, fokus, navigasi tanpa JavaScript, dan reduced motion. Periksa menu saat berpindah ukuran layar.
+- [x] Tinjau hero dan CTA di 320, 390, 768, 1024, dan 1440 px. Pastikan teks terbaca tanpa tumpang tindih dan tanpa scroll horizontal pada simulasi zoom 200% dengan lebar viewport setengah ukuran awal.
+- [x] Pertahankan margin 20/40/80 px dan gap 16/20/24 px untuk mobile, tablet, dan desktop. Gunakan biru, hitam, putih dan aksen merah dari token.
+- [x] Uji skip link, Tab, Enter, Escape, fokus, navigasi tanpa JavaScript, dan reduced motion. Periksa menu saat berpindah ukuran layar.
 - [ ] Minta review visual dan uji pemahaman lima detik sebelum mengunci desain.
 
 ## T03 · Profil dan kontak — `feat/profile-contact`

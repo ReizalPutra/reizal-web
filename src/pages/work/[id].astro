@@ -1,0 +1,17 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { getPublishedProjects } from '../../data/projects';
+import CaseLayout from '../../layouts/CaseLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getPublishedProjects();
+  return entries.map(entry => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+interface Props { entry: CollectionEntry<'projects'> }
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<CaseLayout project={entry.data}>
+  <Content />
+</CaseLayout>

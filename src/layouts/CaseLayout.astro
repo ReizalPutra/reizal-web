@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import { profile } from '../data/profile';
+
+interface Props { project: CollectionEntry<'projects'>['data'] }
+const { project } = Astro.props;
+---
+<BaseLayout title={`${project.title} | ${profile.fullName}`} description={project.summary}>
+  <article class="panel">
+    <div class="wrap">
+      <a href="/#work">← Back to work</a>
+      <h1 class="rb-h1">{project.title}</h1>
+      <p class="eyebrow">{project.role} / {project.stack.join(' · ')}</p>
+      <p class="rb-body-l">{project.summary}</p>
+      {project.cover && <Image src={project.cover.src} alt={project.cover.alt} loading="eager" />}
+      <slot />
+      {project.demo && <a href={project.demo}>Visit website ↗</a>}
+      {project.repo && <a href={project.repo}>View source ↗</a>}
+    </div>
+  </article>
+</BaseLayout>
+<style>
+  article { background: var(--paper); overflow-wrap: anywhere }
+  .wrap { max-width: 65ch }
+  h1, .wrap :global(h2) { margin-block: 32px 12px }
+  .wrap :global(p) { margin-block: 16px }
+  img { width: 100%; height: auto }
+  a { display: inline-block; padding: 12px 0; margin-right: 20px; text-decoration: underline }
+</style>

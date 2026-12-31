@@ -60,6 +60,8 @@ Bergantung pada T04 dan bukti proyek yang boleh dibagikan.
 - [x] Pisahkan job deployment Cloudflare Pages dari build. Batasi ke main dan gunakan artefak hasil CI.
 - [x] Uji lokal dengan actionlint dan instalasi bersih. Dokumentasikan aktivasi di [README](README.md).
 
+- [x] Rapikan README dan jelaskan setup Cloudflare Pages serta GitHub Actions di `docs/cloudflare-setup`.
+
 ## T07b · Publikasi — `chore/cloudflare-release`
 
 - [ ] Hubungkan repo ke GitHub dan verifikasi CI pada PR pertama.

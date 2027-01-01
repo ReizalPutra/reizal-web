@@ -75,8 +75,15 @@ Bergantung pada T04 dan bukti proyek yang boleh dibagikan.
 - [ ] Setelah T02–T06 selesai dan publikasi disetujui, konfigurasi Pages Direct Upload, environment production, dan variabel aktivasi sesuai README.
 - [ ] Jalankan workflow di main, periksa URL produksi dari ponsel, lalu perbarui README dengan URL, screenshot dan keputusan teknis.
 
+## Identitas MRP — `feat/brand-motion`
+
+- [x] Terapkan logo, favicon, ikon perangkat, intro 700 ms, interaksi dan transisi halaman dari paket MRP.
+- [x] Uji navigasi, reduced motion, serta tampilan desktop dan mobile.
+
+- [x] Simpan panduan di `DESIGN.md` dan sesuaikan logo, grid hero, CTA serta navigasi aktif.
+
 ## Opsional setelah rilis
 
-Pertimbangkan transisi native dengan dukungan reduced motion dan proyek kedua yang punya bukti. Tunda blog, CMS, login, database, filter, dan framework tambahan sampai ada kebutuhan nyata.
+Pertimbangkan proyek kedua yang punya bukti. Tunda blog, CMS, login, database, filter, dan framework tambahan sampai ada kebutuhan nyata.
 
 Panduan Astro tersedia di [AGENTS.md](AGENTS.md) dan [dokumentasi resmi](https://docs.astro.build/).

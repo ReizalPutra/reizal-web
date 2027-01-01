@@ -1,3 +1,6 @@
+@import './mrp.css';
+@import './mrp-pages.css';
+
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
 }

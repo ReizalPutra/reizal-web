@@ -5,26 +5,26 @@ interface Props { entry: CollectionEntry<'projects'>; wide: boolean }
 const { entry, wide } = Astro.props;
 const { title, summary, role, stack, cover } = entry.data;
 ---
-<article class:list={{ wide, illustrated: cover }}>
+<article class:list={["mrp-card", { wide, illustrated: cover }]}>
   {cover && <div><Image src={cover.src} alt={cover.alt} /></div>}
   <div class="copy">
     <p class="eyebrow">{role}</p>
     <h3 class="rb-h1">{title}</h3>
     <p class="rb-body-l">{summary}</p>
     <p class="note rb-label">{stack.join(' · ')}</p>
-    <a class="rb-label" href={`/work/${entry.id}/`}>View project ↗</a>
+    <a class="rb-label" href={`/work/${entry.id}/`}>View project <span class="mrp-arrow" aria-hidden="true">↗</span></a>
   </div>
 </article>
 <style>
-  article { overflow-wrap: anywhere; background: var(--paper); color: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) }
+  article.mrp-card { overflow-wrap: anywhere; background: var(--paper); color: var(--ink); display: grid; grid-template-columns: minmax(0, 1fr) }
   .copy { padding: clamp(20px, 3vw, 40px); display: flex; flex-direction: column; gap: 18px }
   .note, .eyebrow { color: var(--deep) }
   a { margin-top: auto; padding-top: 12px; align-self: start }
   img { width: 100%; height: auto }
-  article > div:not(.copy) { background: var(--blue); display: grid; align-items: center; padding: 4% }
+  article > div:not(.copy) { background: var(--blue); display: grid; align-items: center; aspect-ratio: 5 / 3; padding: 4% }
   @media (min-width: 768px) {
     .wide { grid-column: 1 / -1 }
-    .wide.illustrated { grid-template-columns: minmax(0, 43%) minmax(0, 57%) }
+    .wide.illustrated { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) }
     .wide .copy { order: -1; gap: 26px }
   }
 </style>

@@ -11,14 +11,14 @@ const featured = projects.find(entry => entry.data.featured);
 ---
 <BaseLayout
   title={`${profile.fullName} | ${profile.role}`}
-  description="Full-stack projects by Muhamad Reizal Putra Hidayat, including a banking website, headless CMS and online credit application platform."
+  description="Full-stack projects by Muhamad Reizal Putra Hidayat, including the company profile website for Bank Sehat Sejahtera."
 >
   <Hero />
   <section id="work" class="dark panel">
     <div class="wrap">
       <p class="eyebrow">01 / Project index</p>
       <h2 class="display">Selected<br /><span>works.</span></h2>
-      <div class="grid">
+      <div class="grid mrp-enter">
         {featured && <ProjectCard entry={featured} wide={true} />}
         {projects.filter(entry => entry !== featured).map(entry => (
           <ProjectCard entry={entry} wide={false} />

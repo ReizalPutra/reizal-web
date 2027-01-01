@@ -1,0 +1,37 @@
+/* Optional RE:BUILD overrides; standalone defaults included. */
+:root {
+  --mrp-blue: var(--rb-color-blue, #00A3E0);
+  --mrp-ink: var(--rb-color-ink, #080B10);
+  --mrp-paper: var(--rb-color-paper, #F4F7FA);
+  --mrp-red: var(--rb-color-red, #DF1029);
+  --mrp-deep: var(--rb-color-deep, #24496D);
+  --mrp-muted: var(--rb-color-muted, #A7B5C2);
+  --mrp-instant: var(--rb-motion-instant, 100ms);
+  --mrp-fast: var(--rb-motion-fast, 180ms);
+  --mrp-normal: var(--rb-motion-normal, 300ms);
+  --mrp-slow: var(--rb-motion-slow, 500ms);
+  --mrp-hero: var(--rb-motion-hero, 700ms);
+  --mrp-stagger: var(--rb-motion-stagger, 60ms);
+  --mrp-enter: var(--rb-ease-enter, cubic-bezier(0.16, 1, 0.3, 1));
+  --mrp-exit: var(--rb-ease-exit, cubic-bezier(0.7, 0, 0.84, 0));
+  --mrp-standard: var(--rb-ease-standard, cubic-bezier(0.2, 0, 0, 1));
+  --mrp-step: 12px;
+  --mrp-angle: 12deg;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+  --mrp-instant: 0ms;
+  --mrp-fast: 0ms;
+  --mrp-normal: 0ms;
+  --mrp-slow: 0ms;
+  --mrp-hero: 0ms;
+  --mrp-stagger: 0ms;
+}}
+:root[data-mrp-reduce] {
+  --mrp-instant: 0ms;
+  --mrp-fast: 0ms;
+  --mrp-normal: 0ms;
+  --mrp-slow: 0ms;
+  --mrp-hero: 0ms;
+  --mrp-stagger: 0ms;
+}

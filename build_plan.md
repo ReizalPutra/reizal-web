@@ -44,16 +44,19 @@ Tujuan rilis pertama adalah membantu recruiter backend di Jabodetabek dan Indone
 
 Bergantung pada T04 dan bukti proyek yang boleh dibagikan.
 
-- [ ] Jelaskan kontribusi, aturan akses, keputusan backend, alternatif, diagram request, pengujian, CI, kompromi, dan pelajaran. Batasi lebar artikel sekitar 65ch.
-- [ ] Verifikasi alur pengajuan kredit dan alat tes sebelum menyebutkannya. Sertakan minimal satu bukti yang sudah disensor. Beri label ilustrasi konseptual.
-- [ ] Gunakan data sintetis. Pastikan tidak ada data nasabah, URL internal, IP, log mentah, atau rahasia. Publikasikan hanya setelah verifikasi.
-- [ ] Uji akses langsung ke `/work/bprss/`, navigasi kembali, serta repo atau demo jika tersedia.
+- [x] Fokuskan studi kasus pada company profile, katalog produk, simulasi kredit dan pembaruan konten. Sebut modul lain secara singkat.
+- [x] Gunakan hanya screenshot halaman publik dari portofolio. Pastikan tidak ada data nasabah atau informasi internal.
+- [ ] Konfirmasi konten sebelum publikasi.
+- [x] Uji akses langsung ke `/work/bprss/`, navigasi kembali, serta repo atau demo jika tersedia.
 
 ## T06 · Metadata dan kesiapan rilis — `feat/release-metadata`
 
 - [x] Pasang Google Tag Manager di BaseLayout melalui `feat/google-tag-manager` dan periksa hasil build.
-- [ ] Tambahkan title dan description tiap rute, Open Graph, halaman 404 dan navigasi kembali. Isi site dan canonical setelah URL produksi ditentukan. Buat sitemap tanpa draft.
-- [ ] Uji hasil `pnpm preview` untuk gambar, tautan, console, keyboard, zoom, dan navigasi browser. Catat kondisi Lighthouse mobile dengan target Performance ≥ 90 dan Accessibility ≥ 95.
+- [x] Tambahkan title dan description tiap rute, Open Graph, halaman 404 dan navigasi kembali. Isi site dan canonical setelah URL produksi ditentukan. Buat sitemap tanpa draft.
+- [x] Uji hasil `pnpm preview` untuk gambar, tautan, console, keyboard, zoom, dan navigasi browser. Catat kondisi Lighthouse mobile dengan target Performance ≥ 90 dan Accessibility ≥ 95.
+  - Chromium lokal, lebar 195–1440 px, navigasi keyboard dan riwayat browser. Simulasi zoom 200% memakai setengah lebar viewport.
+  - Lighthouse mobile lokal, GTM diblokir. Homepage 99/100 untuk performa dan 100/100 untuk aksesibilitas. Halaman proyek 100/100 untuk keduanya.
+- [ ] Verifikasi tautan eksternal dan pengukuran produksi dengan GTM aktif.
 - [ ] Pastikan profil akurat, satu studi kasus terverifikasi, CV dan kontak aktif, serta tidak ada placeholder publik.
 
 ## T07a · Pipeline CI/CD — `chore/portfolio-ci-cd`
@@ -72,12 +75,15 @@ Bergantung pada T04 dan bukti proyek yang boleh dibagikan.
 - [ ] Setelah T02–T06 selesai dan publikasi disetujui, konfigurasi Pages Direct Upload, environment production, dan variabel aktivasi sesuai README.
 - [ ] Jalankan workflow di main, periksa URL produksi dari ponsel, lalu perbarui README dengan URL, screenshot dan keputusan teknis.
 
-## Sampahku.id — `feat/sampahku`
+## Identitas MRP — `feat/brand-motion`
 
-- [x] Tambahkan proyek pendamping Bangkit Academy, kontribusi backend, alur pemindaian dan tautan kode tim.
+- [x] Terapkan logo, favicon, ikon perangkat, intro 700 ms, interaksi dan transisi halaman dari paket MRP.
+- [x] Uji navigasi, reduced motion, serta tampilan desktop dan mobile.
+
+- [x] Simpan panduan di `DESIGN.md` dan sesuaikan logo, grid hero, CTA serta navigasi aktif.
 
 ## Opsional setelah rilis
 
-Pertimbangkan transisi native dengan dukungan reduced motion dan proyek kedua yang punya bukti. Tunda blog, CMS, login, database, filter, dan framework tambahan sampai ada kebutuhan nyata.
+Pertimbangkan proyek kedua yang punya bukti. Tunda blog, CMS, login, database, filter, dan framework tambahan sampai ada kebutuhan nyata.
 
 Panduan Astro tersedia di [AGENTS.md](AGENTS.md) dan [dokumentasi resmi](https://docs.astro.build/).

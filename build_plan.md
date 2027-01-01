@@ -72,6 +72,10 @@ Bergantung pada T04 dan bukti proyek yang boleh dibagikan.
 - [ ] Setelah T02–T06 selesai dan publikasi disetujui, konfigurasi Pages Direct Upload, environment production, dan variabel aktivasi sesuai README.
 - [ ] Jalankan workflow di main, periksa URL produksi dari ponsel, lalu perbarui README dengan URL, screenshot dan keputusan teknis.
 
+## Sampahku.id — `feat/sampahku`
+
+- [x] Tambahkan proyek pendamping Bangkit Academy, kontribusi backend, alur pemindaian dan tautan kode tim.
+
 ## Opsional setelah rilis
 
 Pertimbangkan transisi native dengan dukungan reduced motion dan proyek kedua yang punya bukti. Tunda blog, CMS, login, database, filter, dan framework tambahan sampai ada kebutuhan nyata.

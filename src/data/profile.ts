@@ -10,7 +10,7 @@ export const profile = {
   contacts: [
     { label: 'Email', href: 'mailto:mohreizal27@gmail.com' },
     { label: 'GitHub', href: 'https://github.com/reizalputra' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/reizalpura/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/reizalputra/' },
   ],
   experience: [
     {
